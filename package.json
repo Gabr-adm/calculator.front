@@ -1,0 +1,8 @@
+{
+  "name": "mycoolappfront",
+  "private": true,
+  "scripts": {
+    "dev": "bun --watch server.js",
+    "start": "bun server.js"
+  }
+}

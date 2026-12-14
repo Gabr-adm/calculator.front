@@ -1,83 +1,143 @@
-<h1>Usuário</h1>
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segs</title>
+    <link rel="icon" href="./segs.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./index.js" defer></script>
+    <script src="./desktop.js" defer></script>
+</head>
+<body>
 
-<label for="Nome">Nome:</label>
-<input type="text" id="nome" name="Nome">
+    <!-- ================= Área de trabalho ================= -->
+    <div class="desktop" id="desktop">
 
+        <button class="icone-desktop" type="button" data-abre="janela-segs" title="Cadastro de usuários e produtos">
+            <span class="icone-imagem"><img src="./segs.svg" alt="" draggable="false"></span>
+            <span class="icone-nome">Segs</span>
+        </button>
 
+        <!-- Janela do Segs -->
+        <section class="janela" id="janela-segs" data-titulo="Segs" data-icone="./segs.svg" hidden>
+            <div class="barra-titulo">
+                <img class="icone-titulo" src="./segs.svg" alt="" draggable="false">
+                <h2>Segs - Cadastro</h2>
+                <div class="controles">
+                    <button type="button" class="ctrl" data-acao="minimizar" aria-label="Minimizar">&#8211;</button>
+                    <button type="button" class="ctrl" data-acao="maximizar" aria-label="Maximizar">&#9633;</button>
+                    <button type="button" class="ctrl fechar" data-acao="fechar" aria-label="Fechar">&#10005;</button>
+                </div>
+            </div>
 
-<label for="idade">Idade:</label>
-<input type="number" id="idade" name="idade">
+            <div class="conteudo">
+                <div class="abas" role="tablist">
+                    <button type="button" class="aba" role="tab" id="aba-usuario" aria-controls="painel-usuario" aria-selected="true">Usuário</button>
+                    <button type="button" class="aba" role="tab" id="aba-produto" aria-controls="painel-produto" aria-selected="false" tabindex="-1">Produto</button>
+                </div>
 
-<button onclick="cadastrar()"> Cadastrar</button>
+                <div class="painel" id="painel-usuario" role="tabpanel" aria-labelledby="aba-usuario">
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="Nome">
+                    </div>
 
-<p id="resultado"></p>
+                    <div class="campo">
+                        <label for="idade">Idade</label>
+                        <input type="number" id="idade" name="idade">
+                    </div>
 
-<script>
-    function cadastrar(){
+                    <div class="acoes">
+                        <button type="button" onclick="cadastrar()">Cadastrar</button>
+                    </div>
 
-        const nome = document.getElementById("nome").value;
-        const idade = document.getElementById("idade").value;
+                    <p id="resultado" class="resultado"></p>
+                </div>
 
-        console.log("Nome:", nome);
-        console.log("Idade:", idade);
+                <div class="painel" id="painel-produto" role="tabpanel" aria-labelledby="aba-produto" hidden>
+                    <div class="campo">
+                        <label for="nomeProduto">Nome do Produto</label>
+                        <input type="text" id="nomeProduto">
+                    </div>
 
-        const pessoa = {
-            nome: nome,
-            idade: Number(idade)
-        };
+                    <div class="campo">
+                        <label for="precoProduto">Preço</label>
+                        <input type="number" id="precoProduto">
+                    </div>
 
-        fetch("http://localhost:8080/usuarios", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(pessoa)
-        })
-        .then(response => {
-        if(!response.ok){
-            throw new Error("Erro ao cadastrar o usuário")
-        }
-        return response.text();
-    })
-        .then(data => {
-            document.getElementById("resultado").textContent = data;
-            console.log(data);
-        })
-        .catch(error => {
-            console.error("Erro:", error);
-        });
-    }
+                    <div class="campo">
+                        <label for="descontoProduto">Desconto</label>
+                        <input type="number" id="descontoProduto">
+                    </div>
 
-    function somar() {
+                    <div class="acoes">
+                        <button type="button" onclick="cadastrarProduto()">Cadastrar</button>
+                        <button type="button" class="secundario" onclick="aplicarDesconto()">Aplicar desconto</button>
+                    </div>
 
-    const a = document.getElementById("numeroA").value;
-    const b = document.getElementById("numeroB").value;
+                    <p id="resultadoProduto" class="resultado"></p>
+                </div>
+            </div>
 
-    fetch(`http://localhost:8080/calculator/somar?a=${a}&b=${b}`, {
-        method: "POST"
-    })
-    .then(response => response.json())
-    .then(data => {
-        document.getElementById("resultadoSoma").textContent =
-            "Resultado: " + data;
-    })
-    .catch(error => {
-        console.error("Erro:", error);
-    });
-}
-</script>
+            <div class="barra-status">Pronto</div>
+        </section>
+    </div>
 
-<h2>Calculadora</h2>
+    <!-- ================= Menu Iniciar ================= -->
+    <div class="menu-iniciar" id="menu-iniciar" hidden>
+        <div class="menu-topo">
+            <span class="avatar"><img src="./segs.svg" alt=""></span>
+            <span class="menu-usuario">Administrador</span>
+        </div>
 
-<label>Primeiro número:</label>
-<input type="number" id="numeroA">
+        <div class="menu-corpo">
+            <ul class="menu-coluna menu-programas">
+                <li><button type="button" class="menu-item destaque" data-abre="janela-segs">
+                    <img src="./segs.svg" alt=""><span><strong>Segs</strong><small>Cadastro de usuários e produtos</small></span>
+                </button></li>
+                <li class="menu-separador" role="separator"></li>
+                <li><button type="button" class="menu-item" data-abre="janela-segs" data-aba="aba-usuario">
+                    <img src="./segs.svg" alt=""><span>Cadastrar usuário</span>
+                </button></li>
+                <li><button type="button" class="menu-item" data-abre="janela-segs" data-aba="aba-produto">
+                    <img src="./segs.svg" alt=""><span>Cadastrar produto</span>
+                </button></li>
+            </ul>
+            <ul class="menu-coluna menu-sistema">
+                <li><button type="button" class="menu-item" data-comando="mostrar-desktop">
+                    <span class="mini-icone" aria-hidden="true">&#128421;</span><span>Mostrar área de trabalho</span>
+                </button></li>
+            </ul>
+        </div>
 
-<label>Segundo número:</label>
-<input type="number" id="numeroB">
+        <div class="menu-rodape">
+            <button type="button" class="botao-rodape" data-comando="logoff">
+                <span class="mini-icone logoff" aria-hidden="true">&#128273;</span>Fazer logoff
+            </button>
+            <button type="button" class="botao-rodape" data-comando="desligar">
+                <span class="mini-icone desligar" aria-hidden="true">&#9211;</span>Desligar
+            </button>
+        </div>
+    </div>
 
-<button onclick="somar()">Somar</button>
+    <!-- ================= Barra de tarefas ================= -->
+    <footer class="barra-tarefas">
+        <button type="button" class="botao-iniciar" id="botao-iniciar" aria-expanded="false" aria-controls="menu-iniciar">
+            <span class="logo-iniciar" aria-hidden="true"></span>iniciar
+        </button>
+        <div class="tarefas" id="tarefas"></div>
+        <div class="bandeja">
+            <time id="relogio"></time>
+        </div>
+    </footer>
 
-<p id="resultadoSoma"></p>
+    <!-- ================= Tela de desligado ================= -->
+    <div class="tela-desligada" id="tela-desligada" hidden>
+        <p class="desligando">Desligando...</p>
+        <p class="seguro">Agora é seguro desligar o computador.</p>
+        <p class="religar">Clique em qualquer lugar para ligar novamente</p>
+    </div>
 
-
-
+</body>
+</html>
